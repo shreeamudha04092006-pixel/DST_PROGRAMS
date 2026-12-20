@@ -1,0 +1,19 @@
+
+import json
+
+def read_data():
+    with open("sales.json", "r") as f:
+        return json.load(f)
+
+try:
+    data = read_data()
+    print("Total:", sum(data))
+
+except FileNotFoundError:
+    print("File not found")
+
+except json.JSONDecodeError:
+    print("Invalid JSON")
+
+finally:
+    print("Done")

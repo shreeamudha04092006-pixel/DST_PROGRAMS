@@ -1,0 +1,16 @@
+
+total = 0
+count = 0
+
+with open("values.txt", "r") as f:
+    for i, line in enumerate(f, 1):
+        try:
+            total += int(line)
+
+        except ValueError:
+            count += 1
+
+            with open("errors.log", "a") as log:
+                log.write(str(i) + "\n")
+
+print("Total:", total, "Rejected:", count)

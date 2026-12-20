@@ -1,0 +1,25 @@
+
+with open("marks.csv", "r") as f:
+    for line in f:
+        if not line.strip():
+            continue
+
+        data = line.strip().split(",")
+        name = data[0]
+
+        try:
+            if len(data) != 6:
+                raise ValueError
+
+            marks = [int(x) for x in data[1:]]
+
+            for m in marks:
+                if m < 0 or m > 100:
+                    raise ValueError
+
+            avg = sum(marks) / 5
+            print(name + ":", round(avg, 1))
+
+        except ValueError:
+            print(name + ": Invalid marks")
+
