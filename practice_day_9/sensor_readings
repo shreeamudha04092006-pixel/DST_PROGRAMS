@@ -1,0 +1,28 @@
+
+class MovingAverage:
+    def __init__(self, k):
+        if k <= 0:
+            raise ValueError("Invalid window size")
+
+        self.k = k
+        self.values = []
+        self.total = 0
+
+    def add(self, value):
+        self.values.append(value)
+        self.total += value
+
+        if len(self.values) > self.k:
+            self.total -= self.values.pop(0)
+
+        return self.total / len(self.values)
+
+m = MovingAverage(3)
+readings = [4, 8, 3, 10, 2]
+
+result = []
+
+for x in readings:
+    result.append("{:.2f}".format(m.add(x)))
+
+print(result)

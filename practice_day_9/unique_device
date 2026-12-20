@@ -1,0 +1,23 @@
+
+class DeviceLog:
+    def __init__(self, ids):
+        self.ids = ids
+
+    def longest_unique(self):
+        seen = {}
+        start = 0
+        maximum = 0
+
+        for i, value in enumerate(self.ids):
+            if value in seen and seen[value] >= start:
+                start = seen[value] + 1
+
+            seen[value] = i
+            maximum = max(maximum, i - start + 1)
+
+        return maximum
+
+ids = ["A", "B", "C", "B", "D", "A", "D"]
+
+obj = DeviceLog(ids)
+print(obj.longest_unique())

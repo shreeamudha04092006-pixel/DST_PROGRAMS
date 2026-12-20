@@ -1,0 +1,17 @@
+
+def clean_cities(names):
+    result = []
+
+    for name in names:
+        name = name.strip()
+
+        if name:
+            result.append(name.title())
+
+    return result
+
+from cleaner import clean_cities
+
+names = [" chennai ", "DELHI", " ", "new delhi"]
+
+print(clean_cities(names))

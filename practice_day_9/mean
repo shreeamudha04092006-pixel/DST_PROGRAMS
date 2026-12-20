@@ -1,0 +1,10 @@
+
+import statistics
+
+sales = [100, 120, 110, 130, 540]
+
+mean = statistics.mean(sales)
+median = statistics.median(sales)
+
+print("Mean: {:.2f}".format(mean))
+print("Median: {:.2f}".format(median))

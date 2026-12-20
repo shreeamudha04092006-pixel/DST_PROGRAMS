@@ -1,0 +1,32 @@
+
+class Product:
+    def __init__(self, name, stock):
+        self.name = name
+        self.stock = stock
+
+    def sell(self, quantity):
+        if quantity <= 0 or quantity > self.stock:
+            return False
+
+        self.stock -= quantity
+        return True
+
+pen = Product("Pen", 10)
+book = Product("Book", 5)
+
+requests = [("Pen", 6), ("Book", 7),
+            ("Pen", 5), ("Book", 2)]
+
+rejected = []
+
+for i, (name, qty) in enumerate(requests, 1):
+    if name == "Pen":
+        result = pen.sell(qty)
+    else:
+        result = book.sell(qty)
+
+    if not result:
+        rejected.append(i)
+
+print("Rejected:", rejected)
+print("Pen:", pen.stock, "Book:", book.stock)

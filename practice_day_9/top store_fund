@@ -1,0 +1,24 @@
+
+def calculate_totals(sales):
+    totals = {}
+
+    for store, amount in sales:
+        totals[store] = totals.get(store, 0) + amount
+
+    return totals
+
+def find_top(totals):
+    return sorted(totals.items(),
+                  key=lambda x: (-x[1], x[0]))[0]
+
+from reports.totals import calculate_totals
+from reports.ranking import find_top
+
+sales = [("B", 500), ("A", 300),
+         ("B", -150), ("A", 50)]
+
+totals = calculate_totals(sales)
+store, amount = find_top(totals)
+
+print("Top store:", store)
+print("Net sales:", amount)

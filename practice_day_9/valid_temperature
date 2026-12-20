@@ -1,0 +1,25 @@
+
+class RangeError(Exception):
+    pass
+
+text = 0
+ran = 0
+
+with open("sensor.txt", "r") as f:
+    with open("clean.txt", "w") as out:
+        for line in f:
+            try:
+                temp = int(line)
+
+                if temp < -40 or temp > 125:
+                    raise RangeError
+
+                out.write(str(temp) + "\n")
+
+            except ValueError:
+                text += 1
+
+            except RangeError:
+                ran += 1
+
+print("Text={}, Range={}".format(text, ran))
